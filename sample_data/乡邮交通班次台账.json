@@ -1,0 +1,465 @@
+[
+  {
+    "id": "W-11",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": "河西",
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    }
+  },
+  {
+    "id": "W-13",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "新圩服务台",
+    "index_text": "北岗 普邮 新圩",
+    "group": "新圩网点",
+    "facts": {
+      "node": "新圩",
+      "routes": [
+        [
+          "渡西",
+          "新圩",
+          "圩路",
+          17
+        ],
+        [
+          "山腰",
+          "新圩",
+          "坡道",
+          14
+        ]
+      ],
+      "types": [
+        "普邮"
+      ],
+      "cutoff": 795,
+      "capacity": 4000,
+      "last_mile": "客运",
+      "fee": 12,
+      "reliability": 0.89
+    }
+  },
+  {
+    "id": "W-27",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "山腰村合办邮点",
+    "index_text": "北岗 普邮 山腰 中转",
+    "group": "山腰邮点",
+    "facts": {
+      "node": "山腰",
+      "routes": [
+        [
+          "北岗",
+          "山腰",
+          "山支路",
+          30
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 735,
+      "capacity": 5000,
+      "last_mile": "班车",
+      "fee": 10,
+      "reliability": 0.91
+    }
+  },
+  {
+    "id": "W-31",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "稻桥大件点",
+    "index_text": "北岗 大件 物流",
+    "group": "稻桥邮站",
+    "facts": {
+      "node": "稻桥",
+      "routes": [
+        [
+          "河西",
+          "稻桥",
+          "稻埂",
+          11
+        ]
+      ],
+      "types": [
+        "大件"
+      ],
+      "cutoff": 780,
+      "capacity": 20000,
+      "last_mile": "货运",
+      "fee": 20,
+      "reliability": 0.81
+    }
+  },
+  {
+    "id": "W-44",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "渡西早班厅",
+    "index_text": "北岗 普邮 渡西",
+    "group": "渡西邮亭",
+    "facts": {
+      "node": "渡西",
+      "routes": [
+        [
+          "山腰",
+          "渡西",
+          "堤坝",
+          26
+        ]
+      ],
+      "types": [
+        "普邮"
+      ],
+      "cutoff": 654,
+      "capacity": 4000,
+      "last_mile": "轮渡",
+      "fee": 9,
+      "reliability": 0.96
+    }
+  },
+  {
+    "id": "W-52",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "银滩快件单柜",
+    "index_text": "北岗 快递 中转",
+    "group": "银滩村邮",
+    "facts": {
+      "node": "银滩",
+      "routes": [
+        [
+          "银滩",
+          "石湾",
+          "西路",
+          6
+        ]
+      ],
+      "types": [
+        "普邮"
+      ],
+      "cutoff": 810,
+      "capacity": 4000,
+      "last_mile": "班车",
+      "fee": 3,
+      "reliability": 0.99
+    }
+  },
+  {
+    "id": "W-67",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "北岗便民挂号台",
+    "index_text": "北岗 普邮 挂号",
+    "group": "北岗供销",
+    "facts": {
+      "node": "北岗",
+      "routes": [],
+      "types": [
+        "挂号"
+      ],
+      "cutoff": 790,
+      "capacity": 800,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.94
+    }
+  },
+  {
+    "id": "W-88",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "耳山乡夜配中心",
+    "index_text": "山区 普邮",
+    "group": "耳山服务",
+    "facts": {
+      "node": "耳山",
+      "routes": [
+        [
+          "山腰",
+          "耳山",
+          "林路",
+          20
+        ]
+      ],
+      "types": [
+        "普邮"
+      ],
+      "cutoff": 830,
+      "capacity": 11000,
+      "last_mile": "客运",
+      "fee": 24,
+      "reliability": 0.91
+    }
+  },
+  {
+    "id": "W-11",
+    "revision": 2,
+    "published_at": "2026-11-29T13:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭 · 午后修订",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": "河西",
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    },
+    "future_fixture": true
+  },
+  {
+    "id": "W-11-REVIEW",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": null,
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    }
+  },
+  {
+    "id": "W-11-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": "河西",
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    }
+  },
+  {
+    "id": "W-11-CONFLICT",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭 · 冲突回执",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": "河西",
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    }
+  },
+  {
+    "id": "W-11",
+    "revision": 1,
+    "published_at": "2026-11-20T08:00:00+08:00",
+    "effective_from": "2026-11-20T08:00:00+08:00",
+    "effective_to": null,
+    "status": "live",
+    "title": "河西邮路转运亭",
+    "index_text": "北岗 普邮 中转 河西",
+    "group": "河西驿站",
+    "facts": {
+      "node": "河西",
+      "routes": [
+        [
+          "北岗",
+          "河西",
+          "河桥",
+          17
+        ],
+        [
+          "河西",
+          "渡西",
+          "沙堤",
+          12
+        ]
+      ],
+      "types": [
+        "普邮",
+        "挂号"
+      ],
+      "cutoff": 708,
+      "capacity": 6000,
+      "last_mile": "乡邮",
+      "fee": 9,
+      "reliability": 0.92
+    }
+  },
+  {
+    "id": "W-88",
+    "revision": 1,
+    "published_at": "2026-10-21T09:00:00+08:00",
+    "effective_from": "2026-10-21T09:00:00+08:00",
+    "effective_to": "2026-11-20T08:00:00+08:00",
+    "status": "live",
+    "title": "耳山乡夜配中心 · 初次登记",
+    "index_text": "山区 普邮",
+    "group": "耳山服务",
+    "facts": {
+      "node": "耳山",
+      "routes": [
+        [
+          "山腰",
+          "耳山",
+          "林路",
+          20
+        ]
+      ],
+      "types": [
+        "普邮"
+      ],
+      "cutoff": 830,
+      "capacity": 11000,
+      "last_mile": "客运",
+      "fee": 24,
+      "reliability": 0.91
+    }
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "key": "primary",
+    "label": "北岗普通信件",
+    "judgments": {
+      "W-11": 3,
+      "W-27": 2,
+      "W-13": 1
+    },
+    "request": {
+      "text": "北岗 普邮 中转",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "origin": "北岗",
+        "parcel": "普邮",
+        "ready": 630,
+        "weight": 450,
+        "max_cost": 18,
+        "closed": []
+      }
+    }
+  },
+  {
+    "key": "secondary",
+    "label": "河桥临时停运",
+    "judgments": {
+      "W-27": 3,
+      "W-13": 2
+    },
+    "request": {
+      "text": "北岗 普邮 中转",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "origin": "北岗",
+        "parcel": "普邮",
+        "ready": 660,
+        "weight": 450,
+        "max_cost": 18,
+        "closed": [
+          "河桥"
+        ]
+      }
+    }
+  },
+  {
+    "key": "exception",
+    "label": "超重夜件",
+    "judgments": {},
+    "request": {
+      "text": "北岗 普邮",
+      "as_of": "2026-11-29T11:00:00+08:00",
+      "top_k": 5,
+      "criteria": {
+        "origin": "北岗",
+        "parcel": "普邮",
+        "ready": 1120,
+        "weight": 12000,
+        "max_cost": 20,
+        "closed": []
+      }
+    }
+  }
+]
