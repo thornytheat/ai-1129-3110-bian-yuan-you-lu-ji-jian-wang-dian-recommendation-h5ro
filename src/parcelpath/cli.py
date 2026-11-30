@@ -26,6 +26,7 @@ LEDGER=('--ledger',{'help':'覆盖台账文件'})
 STAGE=('--stage',{'choices':STAGES,'default':'audit'})
 OPERATIONS=(Operation('cases','查看内置单据',()),
             Operation('search','查询示例单据',(('case',{'nargs':'?','default':'primary'}),LEDGER,STAGE)),
+            Operation('clarify','对查询单提交一次补答',(('request',{}),('--answer',{'required':True,'help':'补答 JSON'}),LEDGER)),
             Operation('inspect','核对请求文件',(('request',{}),LEDGER,STAGE)),
             Operation('evaluate','复盘推荐排序',(LEDGER,('--cutoff',{'type':int,'default':5}))))
 
@@ -36,6 +37,12 @@ def execute(options):
     catalog=source_records(options.ledger)
     if options.op=='evaluate':
         return replay(case_records(),catalog,options.cutoff)
+    if options.op=='clarify':
+        base=read_json(options.request)
+        answer=json.loads(options.answer)
+        if not isinstance(answer,dict) or not isinstance(base,dict) or not isinstance(base.get('criteria'),dict):
+            raise ValueError('补答请求应含原单与补答对象')
+        return run_search({**base,'criteria':{**base['criteria'],'answer':answer}},catalog).receipt()
     payload=sample_case(options.case)['request'] if options.op=='search' else read_json(options.request)
     return run_search(payload,catalog).stage(options.stage)
 

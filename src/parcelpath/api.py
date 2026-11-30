@@ -14,7 +14,16 @@ class SearchBody(BaseModel):
     model_config=ConfigDict(extra='forbid')
     text: str=Field(default='',max_length=640)
     as_of: str=Field(description='带时区的业务查询时点')
-    parcel_requirements: dict[str,Any]=Field(alias="criteria")
+    parcel_requirements: dict[str,Any]=Field(alias="criteria",description='业务条件；件类与重量可成对列出，或给等长列表')
+    top_k: int=Field(default=8,ge=1,le=30,strict=True)
+
+
+class ClarificationBody(BaseModel):
+    """Re-submit the original order plus one answer; the order is re-scored on its own terms."""
+    model_config=ConfigDict(extra='forbid')
+    text: str=Field(default='',max_length=640)
+    as_of: str=Field(description='沿用原单的带时区查询时点')
+    parcel_requirements: dict[str,Any]=Field(alias="criteria",description='业务条件；件类与重量可成对列出，或给等长列表')
     top_k: int=Field(default=8,ge=1,le=30,strict=True)
 
 
@@ -34,7 +43,10 @@ def ready():
 
 @app.get('/api/v1/schema')
 def query_schema():
-    return {'title':TITLE,'form':FORM,'fields':[{'name':name,'type':kind,'label':label} for name,(kind,label) in FIELD_RULES.items()]}
+    return {'title':TITLE,'form':FORM,'fields':[{'name':name,'type':kind,'label':label} for name,(kind,label) in FIELD_RULES.items()],
+            'clarification':{'dimensions':['parcel','weight'],
+                             'states':['confirmed','direct','ask','answered'],
+                             'rule':'所列件类与重量成对有效，拆开拼出的组合不参与筛选；直接推荐须接住全部组合；每单只问一次。'}}
 
 
 @app.get('/api/v1/cases')
@@ -52,7 +64,15 @@ def case_result(key:str,stage:Stage='audit'):
 
 @app.post('/api/v1/dispatch_request')
 def understand(body:SearchBody):
-    return describe_request(parse(body.model_dump(by_alias=True)))
+    request=parse(body.model_dump(by_alias=True))
+    return describe_request(request)|{'possibility_screen':_possibility_preview(request)}
+
+
+def _possibility_preview(request):
+    """Every listed pair stays separate; report what a direct recommendation would need."""
+    return {'count':len(request.possibilities),
+            'pairs':[item.as_receipt() for item in request.possibilities],
+            'requires_full_coverage':len(request.possibilities)>1}
 
 
 @app.post('/api/v1/road_schedule')
@@ -80,6 +100,11 @@ def ranking(body:SearchBody):
 @app.post('/api/v1/waybill_review')
 @app.post('/api/v1/search')
 def search(body:SearchBody):
+    return run_search(body.model_dump(by_alias=True),source_records()).receipt()
+
+
+@app.post('/api/v1/clarification')
+def answer(body:ClarificationBody):
     return run_search(body.model_dump(by_alias=True),source_records()).receipt()
 
 

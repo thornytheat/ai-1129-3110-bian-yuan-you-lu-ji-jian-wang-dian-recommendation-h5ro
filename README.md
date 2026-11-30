@@ -24,6 +24,8 @@ docker compose exec -T app python -m parcelpath.cli evaluate --cutoff 5
 
 - 使用 `GET /api/v1/cases` 获取完整查询样例。将 `request` 对象发送到搜索接口，可修改业务条件进行复盘。
 - 若需使用新台账，将文件挂载到容器并执行 `python -m parcelpath.cli inspect 请求.json --ledger 台账.json`。
+- 件类和重量成对列出后只按成对组合筛选：`criteria.possibilities`，或等长的 `parcel`/`weight` 列表。拆开拼出的组合不参与筛选。
+- 直接推荐只使用能接住全部组合的网点。没有网点接住全部组合时，回执 `clarification.state` 为 `ask` 并附上唯一待补问项，`clarification.reply` 是补答模板；补答回传原单编号到 `/api/v1/clarification`（CLI 为 `clarify 请求.json --answer '{...}'`），原结果失效并按原出发条件重算。
 - `results` 是放行且位于截位内的候选。`alternatives` 保留同一排序中的截位外项。`rejections` 带裁决理由和证据。
 - [字段及计算](docs/SPEC.md) · [模块与边界测试](docs/DEPTH.md)
 
@@ -35,3 +37,4 @@ docker compose exec -T app python -m parcelpath.cli evaluate --cutoff 5
 | `acceptance_window` | `/api/v1/acceptance_window` |
 | `dispatch_value` | `/api/v1/dispatch_value` |
 | `waybill_review` | `/api/v1/waybill_review` |
+| 补答重算 | `/api/v1/clarification` |

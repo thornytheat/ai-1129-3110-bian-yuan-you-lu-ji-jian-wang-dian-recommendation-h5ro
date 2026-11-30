@@ -5,7 +5,7 @@ from .contracts import DispatchFunnel
 from .metrics import aggregate,judgments,measure
 
 
-def trace(ticket,catalog,candidates,permit,ranked):
+def trace(ticket,catalog,candidates,permit,ranked,decision=None):
     flow=DispatchFunnel(len(catalog.rows),len(candidates.results),len(permit.admitted),len(ranked.ordered),len(catalog.isolated))
     flow.verify()
     if len(permit.rejected)+len(permit.admitted)!=permit.considered:
@@ -22,12 +22,17 @@ def trace(ticket,catalog,candidates,permit,ranked):
     rows=defaultdict(list)
     for handoff_option in permit.rejected:
         rows[handoff_option.reasons[0]].append(handoff_option.key)
-    signature=(catalog.stamp,ticket.as_of.isoformat(),ticket.text,ticket.parcel_requirements,ticket.top_k,shortlisted,sorted(rows))
+    signature=(catalog.stamp,ticket.as_of.isoformat(),ticket.text,ticket.parcel_requirements,
+               [item.key for item in ticket.possibilities],
+               ticket.answer.as_receipt() if ticket.answer is not None else None,
+               ticket.top_k,shortlisted,sorted(rows))
     digest=hashlib.sha256(json.dumps(signature,ensure_ascii=False,sort_keys=True).encode('utf-8')).hexdigest()[:16]
     board=dict(available=flow.available,recalled=flow.recalled,admitted=flow.admitted,shown=flow.shown,isolated=flow.isolated)
-    return {'dispatch_review_id':digest,'status':flow.status,'counts':board,'first_causes':{cause:len(keys) for cause,keys in rows.items()},
+    status='待补答' if decision and decision.get('results_withheld') else flow.status
+    return {'dispatch_review_id':digest,'status':status,'counts':board,'first_causes':{cause:len(keys) for cause,keys in rows.items()},
             'not_recalled':flow.available-flow.recalled,'not_shown':len(ranked.alternatives),
-            'selection_order':shortlisted,'snapshot_stamp':catalog.stamp}
+            'selection_order':shortlisted,'snapshot_stamp':catalog.stamp,
+            'pending_clarification': decision.get('clarification_id') if decision and decision.get('results_withheld') else None}
 
 
 def evaluate_results(archive,forms,k):

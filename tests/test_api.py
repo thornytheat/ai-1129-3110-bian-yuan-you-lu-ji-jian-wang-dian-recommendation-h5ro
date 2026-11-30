@@ -38,3 +38,37 @@ def test_evaluate_keeps_empty_truth_count():
     assert response.status_code==200
     assert response.json()['cases']==3
     assert response.json()['empty_truth']==1
+
+
+def test_clarification_endpoint_recomputes_answer():
+    from parcelpath.settings import source_records
+    base={'origin':'北岗','ready':630,'max_cost':18,'closed':[]}
+    pairs=[{'parcel':'普邮','weight':450},{'parcel':'挂号','weight':300}]
+    opening={'text':'北岗 普邮 中转','as_of':'2026-11-29T11:00:00+08:00','top_k':5,
+             'criteria':{**base,'possibilities':pairs}}
+    first=client.post('/api/v1/search',json=opening).json()
+    assert first['clarification']['state']=='ask'
+    identity=first['clarification']['clarification_id']
+    answered=client.post('/api/v1/clarification',json={
+        **opening,'criteria':{**base,'possibilities':pairs,
+                              'answer':{'clarification_id':identity,'dimension':'parcel','value':'挂号'}}}).json()
+    assert answered['clarification']['state']=='answered'
+    assert answered['clarification']['previous_results_valid'] is False
+    assert answered['results']
+
+
+def test_schema_documents_clarification_rule():
+    schema=client.get('/api/v1/schema').json()
+    assert set(schema['clarification']['states'])=={'confirmed','direct','ask','answered'}
+    assert '成对' in schema['clarification']['rule']
+
+
+def test_possibility_preview_keeps_pairs_separate():
+    base={'origin':'北岗','ready':630,'max_cost':18,'closed':[]}
+    payload={'text':'北岗 普邮 中转','as_of':'2026-11-29T11:00:00+08:00','top_k':5,
+             'criteria':{**base,'parcel':['普邮','大件'],'weight':[450,12000]}}
+    body=client.post('/api/v1/dispatch_request',json=payload).json()
+    preview=body['possibility_screen']
+    assert preview['requires_full_coverage'] is True
+    assert [item['id'] for item in preview['pairs']]==['普邮|450','大件|12000']
+    assert '普邮|12000' not in {item['id'] for item in preview['pairs']}

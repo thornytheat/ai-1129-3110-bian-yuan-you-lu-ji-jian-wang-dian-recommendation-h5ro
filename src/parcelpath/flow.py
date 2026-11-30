@@ -1,12 +1,23 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
-from .dispatch_request.service import parse,describe_request
-from .road_schedule.service import snapshot,snapshot_receipt
+from .dispatch_request.service import parse, describe_request
+from .road_schedule.service import snapshot, snapshot_receipt
 from .route_neighbors.service import retrieve
-from .acceptance_window.service import assess,review_matrix
-from .dispatch_value.service import select,shortlist_tradeoffs,text_baseline
-from .waybill_review.service import trace,evaluate_results
-from .settings import case_records,source_records
+from .acceptance_window.service import assess, review_matrix, direct_coverage
+from .dispatch_value.service import select, shortlist_tradeoffs, text_baseline
+from .dispatch_value.clarification import decide
+from .waybill_review.service import trace, evaluate_results
+from .settings import case_records, source_records
+
+
+def plan(request, view, recall, checked):
+    direct = direct_coverage(request, checked)
+    ruling = select(request, direct)
+    decision = decide(request, view, recall, direct, ruling)
+    if decision['state'] == 'ask':
+        withheld = replace(ruling, ordered=(), alternatives=ruling.ordered + ruling.alternatives)
+        return direct, withheld, decision
+    return direct, ruling, decision
 
 
 @dataclass(frozen=True)
@@ -16,13 +27,20 @@ class ReplaySession:
     recall: object
     eligibility: object
     selection: object
+    decision: dict
 
     def receipt(self):
         delivery=self.selection.as_receipt()
-        delivery.update(audit=trace(self.request,self.view,self.recall,self.eligibility,self.selection),
+        clarification=self.decision
+        if clarification['state']=='ask':
+            original=self.request.payload()
+            clarification={**clarification,'reply':{**original,'criteria':{**original['criteria'],
+                'answer':{'clarification_id':clarification['clarification_id']}}}}
+        delivery.update(audit=trace(self.request,self.view,self.recall,self.eligibility,self.selection,self.decision),
                         rejections=[row.as_receipt() for row in self.eligibility.rejected],
                         review_by_dimension=review_matrix(self.eligibility),tradeoffs=shortlist_tradeoffs(self.selection),
-                        baseline=text_baseline(self.eligibility,self.recall,self.request.top_k))
+                        baseline=text_baseline(self.eligibility,self.recall,self.request.top_k),
+                        clarification=clarification)
         return delivery
 
     def stage(self, label):
@@ -47,8 +65,8 @@ def run_search(document,history):
     at=snapshot(history,query.as_of)
     suggested=retrieve(query,at)
     checked=assess(query,at,suggested)
-    ruling=select(query,checked)
-    return ReplaySession(query,at,suggested,checked,ruling)
+    direct,selection,decision=plan(query,at,suggested,checked)
+    return ReplaySession(query,at,suggested,direct,selection,decision)
 
 
 def replay(documents,events,cutoff=5):
